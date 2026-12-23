@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wow Visuals</title>
+<meta name="claude:search" content="Чёрно-белый сайт VexNus, визуалов для Minecraft 1.21.11. Логотип V собран из блоков, которые разлетаются от касания. Есть регистрация и вход в этом браузере и кабинет с никнеймами.">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600&family=Playfair+Display:ital,wght@1,900&family=Unbounded:wght@800&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;color-scheme:dark;background:#000;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:#000;color:#fff;font:16px/1.55 Onest,system-ui,sans-serif;text-align:center;overflow-x:hidden}
+nav,main{max-width:900px;margin:auto;padding:14px 18px}
+nav{display:flex;justify-content:space-between;align-items:center}
+.logo{font:italic 900 2rem 'Playfair Display',Georgia,serif}
+canvas{display:block;width:100%;height:min(52vh,420px);min-height:260px;touch-action:pan-y;cursor:crosshair}
+h1,h2{font-family:Unbounded,system-ui,sans-serif;line-height:1.1;margin:0 0 12px}
+h1{font-size:clamp(2rem,10vw,5rem);letter-spacing:-.03em;animation:rise .9s .5s cubic-bezier(.2,.8,.2,1) both}
+.sub{color:#999;margin:0 0 24px;animation:rise .9s .65s both}
+.btns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;animation:rise .9s .8s both}
+@keyframes rise{from{opacity:0;transform:translateY(24px);filter:blur(8px)}}
+button,input{font:inherit;border-radius:99px;border:1px solid #333;background:#000;color:#fff;padding:12px 24px}
+button{cursor:pointer;transition:background .25s,color .25s,transform .2s,box-shadow .3s}
+button:hover{border-color:#fff;box-shadow:0 0 24px #fff4}button:active{transform:scale(.95)}
+.main{background:#fff;color:#000;border-color:#fff;font-weight:600}
+.dl{color:#fff;text-decoration:none;border:1px solid #333;border-radius:99px;padding:12px 24px;transition:box-shadow .3s,border-color .3s}.dl:hover{border-color:#fff;box-shadow:0 0 24px #fff4}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.band{overflow:hidden;background:#fff;color:#000;transform:rotate(-2deg) scale(1.04);margin:36px 0;padding:14px 0;white-space:nowrap;font:800 1.3rem Unbounded,sans-serif}
+.band div{display:inline-block;animation:run 18s linear infinite}
+.band span{padding-right:48px}@keyframes run{to{transform:translateX(-50%)}}
+#cab{animation:rise .6s both}#add{display:flex;gap:8px}#add input{flex:1;min-width:0}
+ul{list-style:none;padding:0;text-align:left}
+li{display:flex;gap:8px;align-items:center;border-bottom:1px solid #222;padding:10px 0;animation:rise .4s both}
+li span{flex:1;min-width:0;overflow-wrap:anywhere;color:#888}li.act span{color:#fff;font-weight:600;font-size:1.2rem}
+li button{padding:6px 12px;font-size:.85rem}
+dialog{width:min(94vw,390px);background:#0a0a0a;color:#fff;border:1px solid #333;border-radius:28px;padding:0;overflow-x:hidden;box-shadow:0 0 90px #fff3}
+dialog[open]{animation:rise .45s cubic-bezier(.2,.8,.2,1) both}dialog::backdrop{background:#000d;backdrop-filter:blur(10px)}
+.top{position:relative;background:#fff;color:#000;padding:18px 20px 14px}.top .logo{font-size:4rem;line-height:1.1;display:block}
+#close{position:absolute;right:12px;top:12px;width:40px;height:40px;padding:0;background:#000;border:0}
+.body{padding:20px}dialog form{display:grid;gap:10px}
+.tabs{position:relative;display:flex;border:1px solid #333;border-radius:99px;padding:4px;margin-bottom:16px}
+.tabs i{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);background:#fff;border-radius:99px;transition:transform .4s cubic-bezier(.3,1.3,.5,1)}.tabs.up i{transform:translateX(100%)}
+.tabs button{position:relative;flex:1;padding:8px;border:0;background:none;box-shadow:none}.tabs [aria-pressed=true]{color:#000;font-weight:600}
+.f{position:relative;display:block;text-align:left}.f input{width:100%;border-radius:14px;padding:22px 16px 6px}
+.f span{position:absolute;left:17px;top:14px;color:#888;pointer-events:none;transition:.2s}
+.f input:focus+span,.f input:not(:placeholder-shown)+span{top:4px;font-size:.72rem}
+#eye{justify-self:end;border:0;padding:2px 6px;font-size:.85rem;color:#aaa}
+#bar{height:4px;background:#222;border-radius:4px;overflow:hidden}#bar b{display:block;height:100%;width:0;background:#fff;transition:width .3s}
+.plans{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));text-align:left}
+.plan{display:flex;flex-direction:column;gap:12px;border:1px solid #333;border-radius:26px;padding:24px;transition:transform .3s,border-color .3s}.plan:hover{transform:translateY(-6px);border-color:#fff}
+.plan h3{font:800 1.5rem Unbounded,sans-serif;margin:0}.plan p{margin:0;color:#888}.plan button{margin-top:auto}
+.pro{background:#fff;color:#000}.pro p{color:#555}
+.price{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ddd;padding:8px 0}.price b{font:800 1.4rem Unbounded,sans-serif}
+.pro button:disabled{background:#000;color:#fff;cursor:default;transform:none;box-shadow:none;border-color:#000}
+.err{min-height:1.5em;margin:4px 0}[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav><span class="logo">V</span><button id="authBtn">Войти</button></nav>
+<canvas id="c" role="img" aria-label="Логотип V из блоков"></canvas>
+<main>
+<h1>VexNus</h1>
+<p class="sub">Визуалы для Minecraft 1.21.11: HUD, своё небо, руки, анимации и эффекты удара</p>
+<div class="btns"><button class="main" id="start">Создать аккаунт</button><a class="dl" href="https://github.com/FeyloDev/VexNus/releases/download/1.2.1/VexNus-1.2.1.jar.jar">Скачать VexNus 1.2.1</a></div>
+<p class="err" id="dlm" role="status"></p>
+</main>
+<div class="band" aria-hidden="true"><div id="run"></div></div>
+<main id="cab" hidden>
+<h2 id="hello"></h2>
+<p class="sub">Твои игровые никнеймы</p>
+<form id="add"><input id="nick" maxlength="16" placeholder="Никнейм" aria-label="Никнейм"><button class="main">Добавить</button></form>
+<p class="err" id="nickErr" role="status"></p>
+<ul id="list"></ul>
+</main>
+
+<main>
+<h2>Подписки</h2>
+<div class="plans">
+<div class="plan"><h3>Free</h3><p>Базовые визуалы, аккаунт и список никнеймов.</p><h3>0 ₽</h3><button id="free">Выбрать Free</button><p id="freeMsg" role="status"></p></div>
+<div class="plan pro"><h3>Premium</h3><p>Все визуалы VexNus.</p>
+<div><div class="price">30 дней<b>150 ₽</b></div><div class="price">90 дней<b>300 ₽</b></div><div class="price">Навсегда<b>400 ₽</b></div></div>
+<button disabled>Coming Soon</button></div>
+</div>
+</main>
+
+<dialog id="dlg" aria-label="Вход и регистрация">
+<div class="top"><span class="logo">V</span><span id="title"></span><button type="button" id="close" aria-label="Закрыть">✕</button></div>
+<div class="body">
+<div class="tabs" id="tabs"><i></i><button id="tIn">Вход</button><button id="tUp">Регистрация</button></div>
+<form id="auth">
+<label class="f"><input id="login" maxlength="16" placeholder=" " autocomplete="username"><span>Логин</span></label>
+<label class="f"><input id="pass" type="password" placeholder=" "><span>Пароль</span></label>
+<button type="button" id="eye">Показать пароль</button>
+<div id="bar" aria-hidden="true"><b></b></div>
+<label class="f" id="p2"><input id="pass2" type="password" placeholder=" "><span>Повтори пароль</span></label>
+<p class="err" id="err" role="alert"></p>
+<button class="main" id="send"></button>
+</form>
+<p style="font-size:.8rem;color:#888;margin:12px 0 0">Аккаунт хранится только в этом браузере. Не используй настоящий пароль.</p>
+</div>
+</dialog>
+
+<script>
+const $=id=>document.getElementById(id);
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+$('run').innerHTML='<span>VexNus</span><span>Minecraft</span><span>1.21.11</span>'.repeat(8);
+
+const c=$('c'),x=c.getContext('2d');
+let dots=[],w=0,h=0,step=6,mx=-999,my=-999;
+function build(){
+  w=c.clientWidth;h=c.clientHeight;c.width=w;c.height=h;
+  const o=document.createElement('canvas');o.width=w;o.height=h;const g=o.getContext('2d');
+  g.font=`italic 900 ${Math.min(w*.55,h*.85)}px "Playfair Display",Georgia,serif`;
+  g.textAlign='center';g.textBaseline='middle';g.fillStyle='#fff';g.fillText('V',w/2,h/2);
+  const d=g.getImageData(0,0,w,h).data;step=Math.max(5,Math.round(w/90));dots=[];
+  for(let y=0;y<h;y+=step)for(let X=0;X<w;X+=step)
+    if(d[(y*w+X)*4+3]>128)dots.push({hx:X,hy:y,x:still?X:Math.random()*w,y:still?y:Math.random()*h,vx:0,vy:0,s:190+Math.random()*65|0});
+}
+function draw(){
+  x.clearRect(0,0,w,h);
+  for(const p of dots){
+    const dx=p.x-mx,dy=p.y-my,r=Math.hypot(dx,dy);
+    if(r<70&&r>0){p.vx+=dx/r*(70-r)*.08;p.vy+=dy/r*(70-r)*.08}
+    p.vx=(p.vx+(p.hx-p.x)*.025)*.84;p.vy=(p.vy+(p.hy-p.y)*.025)*.84;p.x+=p.vx;p.y+=p.vy;
+    x.fillStyle=`rgb(${p.s},${p.s},${p.s})`;x.fillRect(p.x,p.y,step-1,step-1);
+    x.fillStyle='#0005';x.fillRect(p.x,p.y+step-3,step-1,2);
+  }
+  requestAnimationFrame(draw);
+}
+const at=e=>{const b=c.getBoundingClientRect();mx=e.clientX-b.left;my=e.clientY-b.top};
+c.onpointermove=at;
+c.onpointerdown=e=>{at(e);for(const p of dots){p.vx+=(Math.random()-.5)*26;p.vy+=(Math.random()-.5)*26}};
+c.onpointerleave=c.onpointerup=c.onpointercancel=()=>{mx=my=-999};
+document.fonts.load('italic 900 100px "Playfair Display"').catch(()=>{}).then(()=>{build();draw()});
+addEventListener('resize',()=>{if(dots.length&&c.clientWidth!==w)build()});
+
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+let users=load('wv_users',{}),me=load('wv_me',null),reg=false;
+const valid=s=>/^[A-Za-z0-9_]{3,16}$/.test(s);
+const hex=b=>[...new Uint8Array(b)].map(n=>n.toString(16).padStart(2,'0')).join('');
+async function hash(pass,salt){
+  const enc=new TextEncoder(),key=await crypto.subtle.importKey('raw',enc.encode(pass),'PBKDF2',false,['deriveBits']);
+  return hex(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:enc.encode(salt),iterations:100000},key,256));
+}
+function mode(up){
+  reg=up;$('tIn').setAttribute('aria-pressed',!up);$('tUp').setAttribute('aria-pressed',up);
+  $('p2').hidden=$('bar').hidden=!up;$('send').textContent=up?'Зарегистрироваться':'Войти';$('err').textContent='';
+  $('tabs').classList.toggle('up',up);$('title').textContent=up?'Создай свой аккаунт':'С возвращением';
+}
+const show=on=>{$('pass').type=$('pass2').type=on?'text':'password';$('eye').textContent=on?'Скрыть пароль':'Показать пароль'};
+const strength=()=>$('bar').firstChild.style.width=Math.min(100,$('pass').value.length*10)+'%';
+$('eye').onclick=()=>show($('pass').type==='password');
+$('pass').oninput=strength;
+const open=up=>{$('auth').reset();show(false);strength();mode(up);$('dlg').showModal()};
+$('free').onclick=()=>{if(users[me])$('freeMsg').textContent='Free уже подключён.';else open(true)};
+$('tIn').onclick=()=>mode(false);$('tUp').onclick=()=>mode(true);
+$('close').onclick=()=>$('dlg').close();
+$('start').onclick=()=>open(true);
+$('authBtn').onclick=()=>{if(me){me=null;store('wv_me',me);render()}else open(false)};
+$('auth').onsubmit=async e=>{
+  e.preventDefault();
+  const name=$('login').value.trim(),key='u:'+name.toLowerCase(),p=$('pass').value,fail=t=>$('err').textContent=t;
+  if(!valid(name))return fail('Логин: 3–16 символов, латиница, цифры или _.');
+  if(p.length<6)return fail('Пароль должен быть не короче 6 символов.');
+  try{
+    if(reg){
+      if(users[key])return fail('Такой логин уже занят.');
+      if(p!==$('pass2').value)return fail('Пароли не совпадают.');
+      const salt=hex(crypto.getRandomValues(new Uint8Array(16)));
+      users[key]={name,salt,hash:await hash(p,salt),nicks:[],active:''};store('wv_users',users);
+    }else if(!users[key]||await hash(p,users[key].salt)!==users[key].hash)return fail('Неверный логин или пароль.');
+  }catch{return fail('Этот браузер не поддерживает защищённый вход.')}
+  me=key;store('wv_me',me);$('dlg').close();render();$('cab').scrollIntoView();
+};
+function render(){
+  const u=users[me];if(!u)me=null;
+  $('cab').hidden=!u;$('start').hidden=!!u;$('authBtn').textContent=u?'Выйти':'Войти';
+  if(!u)return;
+  $('hello').textContent='Привет, '+u.name;$('list').replaceChildren();
+  for(const n of u.nicks){
+    const li=document.createElement('li'),s=document.createElement('span'),a=document.createElement('button'),d=document.createElement('button');
+    s.textContent=n;const on=u.active===n;if(on)li.className='act';
+    a.textContent=on?'Активный':'Выбрать';if(on)a.className='main';d.textContent='Удалить';
+    a.onclick=()=>{u.active=n;store('wv_users',users);render()};
+    d.onclick=()=>{u.nicks=u.nicks.filter(v=>v!==n);if(u.active===n)u.active=u.nicks[0]||'';store('wv_users',users);render()};
+    li.append(s,a,d);$('list').append(li);
+  }
+}
+$('add').onsubmit=e=>{
+  e.preventDefault();const u=users[me],n=$('nick').value.trim();
+  if(!valid(n))return $('nickErr').textContent='3–16 символов: латиница, цифры или _.';
+  if(u.nicks.includes(n))return $('nickErr').textContent='Такой никнейм уже есть.';
+  u.nicks.push(n);u.active=u.active||n;$('nick').value=$('nickErr').textContent='';store('wv_users',users);render();
+};
+
+render();
+</script>
+</body>
+</html>
